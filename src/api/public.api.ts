@@ -6,7 +6,6 @@ export interface BannerPublico {
   titulo: string;
   subtitulo: string | null;
   urlImagen: string;
-  urlImagenMobile: string | null;
   urlDestino: string | null;
   orden: number;
   activo: boolean;

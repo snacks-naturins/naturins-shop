@@ -5,7 +5,7 @@ import { getArticuloPorSlug, articulos } from '../data/blog';
 
 function renderMarkdown(text: string) {
   const lines = text.split('\n');
-  const elements: React.ReactNode[] = [];
+  const elements: JSX.Element[] = [];
   let i = 0;
 
   while (i < lines.length) {

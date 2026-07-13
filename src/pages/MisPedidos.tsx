@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBoxOpen, faSpinner, faArrowLeft, faTruck, faStore } from '@fortawesome/free-solid-svg-icons';
+import { faBoxOpen, faSpinner, faArrowLeft, faTruck, faStore, faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { useAuthStore } from '../store/authStore';
 import { pedidoApi, type PedidoClienteResponse } from '../api/pedido.api';
 
