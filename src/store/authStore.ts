@@ -7,18 +7,23 @@ interface AuthStore {
   usuario: MeResponse | null;
   setAuth: (token: string, usuario: MeResponse) => void;
   logout: () => void;
-  isAuthenticated: () => boolean;
 }
 
 export const useAuthStore = create<AuthStore>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       token: null,
       usuario: null,
       setAuth: (token, usuario) => set({ token, usuario }),
       logout: () => set({ token: null, usuario: null }),
-      isAuthenticated: () => !!get().token,
     }),
-    { name: 'naturins-auth' },
+    {
+      name: 'naturins-auth',
+      partialize: (state) => ({ token: state.token, usuario: state.usuario }),
+    },
   ),
 );
+
+export function isAuthenticated(): boolean {
+  return !!useAuthStore.getState().token;
+}

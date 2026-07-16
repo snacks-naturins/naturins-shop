@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBoxOpen, faSpinner, faArrowLeft, faTruck, faStore } from '@fortawesome/free-solid-svg-icons';
-import { useAuthStore } from '../store/authStore';
+import { useAuthStore, isAuthenticated } from '../store/authStore';
 import { pedidoApi, type PedidoClienteResponse } from '../api/pedido.api';
 
 const ESTADO_INFO: Record<string, { label: string; classes: string }> = {
@@ -18,7 +18,7 @@ const ESTADO_INFO: Record<string, { label: string; classes: string }> = {
 
 export default function MisPedidos() {
   const navigate = useNavigate();
-  const { usuario, isAuthenticated } = useAuthStore();
+  const { usuario } = useAuthStore();
   const [pedidos, setPedidos] = useState<PedidoClienteResponse[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

@@ -2,13 +2,12 @@ import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlus, faMinus, faTrash, faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import { useCartStore } from '../store/cartStore';
-import { useAuthStore } from '../store/authStore';
+import { isAuthenticated } from '../store/authStore';
 import EmptyState from '../components/ui/EmptyState';
 import { useNavigate } from 'react-router-dom';
 
 export default function Carrito() {
   const { items, quitar, setCantidad, total, vaciar } = useCartStore();
-  const { isAuthenticated } = useAuthStore();
   const navigate = useNavigate();
   const destino = isAuthenticated() ? '/checkout' : '/login';
 

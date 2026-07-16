@@ -11,7 +11,7 @@ import {
   faMoneyBill, faQrcode, faCircleInfo, faCopy,
 } from '@fortawesome/free-solid-svg-icons';
 import { useCartStore } from '../store/cartStore';
-import { useAuthStore } from '../store/authStore';
+import { isAuthenticated } from '../store/authStore';
 import { checkoutApi, type MetodoPagoResponse, type ValidarCuponResponse } from '../api/checkout.api';
 
 const schema = z.object({
@@ -28,7 +28,6 @@ type FormData = z.infer<typeof schema>;
 export default function Checkout() {
   const navigate = useNavigate();
   const { items, total, vaciar } = useCartStore();
-  const { isAuthenticated } = useAuthStore();
 
   const [metodosPago, setMetodosPago] = useState<MetodoPagoResponse[]>([]);
   const [loadingMetodos, setLoadingMetodos] = useState(true);

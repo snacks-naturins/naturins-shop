@@ -2,11 +2,11 @@ import { useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUser, faEnvelope, faPhone, faBoxOpen, faSignOut } from '@fortawesome/free-solid-svg-icons';
-import { useAuthStore } from '../store/authStore';
+import { useAuthStore, isAuthenticated } from '../store/authStore';
 
 export default function MiCuenta() {
   const navigate = useNavigate();
-  const { usuario, isAuthenticated, logout } = useAuthStore();
+  const { usuario, logout } = useAuthStore();
 
   useEffect(() => {
     if (!isAuthenticated()) navigate('/login');
